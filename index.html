@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan Suhur & Iftar Cooking Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-teal: #1a4a4a;
+    --teal: #2a7a6a;
+    --gold: #c9972a;
+    --gold-light: #f0c85a;
+    --cream: #fdf6ec;
+    --text-dark: #1a2a2a;
+    --text-mid: #3a5a5a;
+    --suhur-bg: #1a2a4a;
+    --suhur-accent: #6a8acf;
+    --iftar-bg: #4a1a1a;
+    --iftar-accent: #cf6a2a;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    --br: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; }
+
+  .site-header {
+    background: linear-gradient(135deg, var(--deep-teal) 0%, #0d3030 60%);
+    color: white; text-align: center; padding: 48px 24px 40px;
+    position: relative; overflow: hidden;
+  }
+  .site-header::before {
+    content:''; position:absolute; inset:0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .bismillah { font-family:'Amiri',serif; font-size:1.8rem; color:var(--gold-light); margin-bottom:16px; }
+  .moon-icon { font-size:2.4rem; margin-bottom:12px; display:block; }
+  .site-header h1 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:700; margin-bottom:8px; line-height:1.2; }
+  .site-header .tagline { font-size:1.05rem; color:rgba(255,255,255,0.75); margin-bottom:18px; font-style:italic; }
+  .header-badge { display:inline-block; background:rgba(201,151,42,0.25); border:1px solid var(--gold); color:var(--gold-light); font-size:0.82rem; padding:5px 18px; border-radius:50px; letter-spacing:0.08em; margin-bottom:8px; }
+  .author-line { font-size:0.88rem; color:rgba(255,255,255,0.6); margin-top:14px; }
+  .author-line strong { color:rgba(255,255,255,0.85); }
+
+  .main-container { max-width:960px; margin:0 auto; padding:40px 20px 60px; }
+
+  /* ── NAV TABS ── */
+  .recipe-nav {
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:36px;
+  }
+  .nav-btn {
+    padding:11px 26px; border-radius:50px; border:2px solid transparent;
+    font-family:'Lato',sans-serif; font-size:0.92rem; font-weight:700;
+    cursor:pointer; transition:all 0.3s ease; letter-spacing:0.04em;
+  }
+  .nav-btn.suhur:not(.active){background:transparent;color:var(--suhur-bg);border-color:var(--suhur-bg);}
+  .nav-btn.suhur.active{background:var(--suhur-bg);color:white;box-shadow:0 4px 16px rgba(26,42,74,0.3);}
+  .nav-btn.iftar:not(.active){background:transparent;color:var(--iftar-bg);border-color:var(--iftar-bg);}
+  .nav-btn.iftar.active{background:var(--iftar-bg);color:white;box-shadow:0 4px 16px rgba(74,26,26,0.3);}
+  .nav-btn.general:not(.active){background:transparent;color:var(--teal);border-color:var(--teal);}
+  .nav-btn.general.active{background:var(--teal);color:white;box-shadow:0 4px 16px rgba(42,122,106,0.3);}
+
+  /* ── SECTIONS ── */
+  .guide-section { display:none; animation:fadeIn 0.4s ease; }
+  .guide-section.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTION HEADER ── */
+  .section-hero {
+    padding:28px 32px; border-radius:var(--br); color:white; margin-bottom:28px;
+  }
+  .section-hero.suhur { background:linear-gradient(135deg,var(--suhur-bg),#2a3a6a); }
+  .section-hero.iftar { background:linear-gradient(135deg,var(--iftar-bg),#6a2a1a); }
+  .section-hero.general { background:linear-gradient(135deg,var(--deep-teal),var(--teal)); }
+  .section-hero h2 { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; margin-bottom:8px; }
+  .section-hero p { opacity:0.85; font-size:0.95rem; line-height:1.6; }
+
+  /* ── GUIDE CARDS ── */
+  .guide-card {
+    background:white; border-radius:var(--br); box-shadow:var(--card-shadow);
+    padding:28px 32px; margin-bottom:24px;
+  }
+  .guide-card h3 {
+    font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700;
+    margin-bottom:16px; color:var(--deep-teal);
+    display:flex; align-items:center; gap:10px;
+  }
+  .guide-card p { font-size:0.93rem; line-height:1.75; color:var(--text-mid); margin-bottom:12px; }
+  .guide-card p:last-child { margin-bottom:0; }
+
+  /* ── BULLET LIST IN CARDS ── */
+  .guide-list { list-style:none; padding:0; }
+  .guide-list li {
+    padding:10px 0 10px 28px; position:relative; font-size:0.92rem;
+    line-height:1.6; color:var(--text-mid); border-bottom:1px solid #f0ede8;
+  }
+  .guide-list li:last-child { border-bottom:none; }
+  .guide-list li::before {
+    content:''; position:absolute; left:6px; top:18px;
+    width:8px; height:8px; border-radius:50%; background:var(--gold);
+  }
+  .guide-list li strong { color:var(--text-dark); }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    background:linear-gradient(135deg,#fff8e8,#fef3d0); border:1px solid var(--gold);
+    border-radius:12px; padding:16px 20px; margin-top:16px; font-size:0.88rem;
+    color:var(--text-mid); line-height:1.65;
+  }
+  .warning-box strong { color:var(--gold); }
+
+  /* ── SCALING TABLE ── */
+  .scale-table-wrap { overflow-x:auto; margin-top:16px; }
+  table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+  th { background:var(--deep-teal); color:white; padding:12px 14px; text-align:left; font-weight:700; }
+  td { padding:11px 14px; border-bottom:1px solid #ede9e0; color:var(--text-mid); }
+  tr:nth-child(even) td { background:#faf7f3; }
+  tr:hover td { background:#f5f1eb; }
+
+  /* ── RECIPES ── */
+  .recipe-tabs { display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+  .r-tab {
+    padding:9px 22px; border-radius:50px; border:2px solid transparent;
+    font-size:0.88rem; font-weight:700; cursor:pointer; transition:all 0.2s;
+    font-family:'Lato',sans-serif;
+  }
+  .r-tab.suhur-r:not(.active){background:transparent;color:var(--suhur-bg);border-color:var(--suhur-bg);}
+  .r-tab.suhur-r.active{background:var(--suhur-bg);color:white;}
+  .r-tab.iftar-r:not(.active){background:transparent;color:var(--iftar-bg);border-color:var(--iftar-bg);}
+  .r-tab.iftar-r.active{background:var(--iftar-bg);color:white;}
+
+  .recipe-section { display:none; }
+  .recipe-section.active { display:block; animation:fadeIn 0.35s ease; }
+
+  .week-header {
+    font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700;
+    color:var(--teal); margin:28px 0 16px; padding-left:14px;
+    border-left:4px solid var(--gold);
+  }
+  .recipe-card {
+    background:white; border-radius:var(--br); box-shadow:var(--card-shadow);
+    padding:24px 28px; margin-bottom:18px;
+  }
+  .recipe-day { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px; }
+  .recipe-card.suhur-recipe .recipe-day { color:var(--suhur-accent); }
+  .recipe-card.iftar-recipe .recipe-day { color:var(--iftar-accent); }
+  .recipe-card h4 { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; margin-bottom:12px; }
+  .recipe-steps { counter-reset:step; list-style:none; padding:0; }
+  .recipe-steps li {
+    counter-increment:step; padding:8px 0 8px 36px; position:relative;
+    font-size:0.88rem; line-height:1.65; color:var(--text-mid);
+    border-bottom:1px solid #f0ede8;
+  }
+  .recipe-steps li:last-child { border-bottom:none; }
+  .recipe-steps li::before {
+    content:counter(step); position:absolute; left:0; top:8px;
+    width:22px; height:22px; border-radius:50%; font-size:0.75rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center; color:white;
+  }
+  .recipe-card.suhur-recipe .recipe-steps li::before { background:var(--suhur-accent); }
+  .recipe-card.iftar-recipe .recipe-steps li::before { background:var(--iftar-accent); }
+
+  footer { text-align:center; padding:28px 20px; background:var(--deep-teal); color:rgba(255,255,255,0.6); font-size:0.85rem; }
+  footer strong { color:rgba(255,255,255,0.9); }
+
+  @media(max-width:600px){
+    .guide-card{padding:20px 18px;}
+    .section-hero{padding:20px 20px;}
+    .recipe-card{padding:18px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="moon-icon">🌙</span>
+  <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <div class="header-badge">RAMADAN COOKING GUIDE</div>
+  <h1>Suhur &amp; Iftar Cooking Guide</h1>
+  <p class="tagline">Ramadan Meal Preparation — Body, Mind &amp; Spirit</p>
+  <p class="author-line">Developed and Compiled by <strong>Zaid Adib Ansari</strong><br>The Balanced Middle Path Academy, LLC</p>
+</header>
+
+<div class="main-container">
+
+  <div class="recipe-nav">
+    <button class="nav-btn general active" onclick="showSection('general')">📖 Essential Guidelines</button>
+    <button class="nav-btn suhur" onclick="showSection('suhur')">🌅 Suhur Cooking</button>
+    <button class="nav-btn iftar" onclick="showSection('iftar')">🌇 Iftar Cooking</button>
+    <button class="nav-btn general" onclick="showSection('recipes')" id="recipe-nav-btn" style="border-color:var(--gold);color:var(--gold);">📋 Recipes</button>
+  </div>
+
+  <!-- ══ GENERAL SECTION ══ -->
+  <div class="guide-section active" id="general-section">
+    <div class="section-hero general">
+      <h2>📖 Essential Ramadan Cooking Guidelines</h2>
+      <p>Foundational knowledge for cooking during the blessed month — oils, salts, scaling, and the Islamic adab of the Ramadan kitchen.</p>
+    </div>
+
+    <div class="guide-card">
+      <h3>🥥 Healthy Cooking Oils for Ramadan</h3>
+      <p>Choose the right oil for each cooking method. During Ramadan, prioritize oils that support sustained energy and reduce inflammation.</p>
+      <ul class="guide-list">
+        <li><strong>Extra Virgin Olive Oil:</strong> Best for low-medium heat, dressings, drizzling. Ideal for Suhur salads and Iftar mezze. (Smoke point: 375°F)</li>
+        <li><strong>Avocado Oil:</strong> Excellent for high-heat cooking and frying. Perfect for quickly cooked Suhur proteins. (Smoke point: 520°F)</li>
+        <li><strong>Coconut Oil:</strong> Great for medium-high heat. Adds subtle flavor to Iftar curries and rice dishes. (Smoke point: 350°F virgin / 450°F refined)</li>
+        <li><strong>Ghee (Clarified Butter):</strong> Perfect for sautéing and biryani. Rich flavor, lactose-free, beloved in South Asian Ramadan cooking. (Smoke point: 485°F)</li>
+        <li><strong>Sesame Oil:</strong> Ideal for stir-frying and Asian-inspired Iftar dishes. A small drizzle adds enormous depth. (Smoke point: 410°F)</li>
+      </ul>
+      <div class="warning-box"><strong>Tip:</strong> Store oils in a cool, dark place to preserve nutrients. During Ramadan, your body absorbs more from the first meal — use high-quality oils especially at Iftar.</div>
+    </div>
+
+    <div class="guide-card">
+      <h3>🧂 Himalayan Pink Salt — The Ramadan Kitchen's Best Friend</h3>
+      <p>Use Himalayan pink salt throughout your Ramadan cooking for its mineral content and pure taste — especially important when your body needs to replenish electrolytes after a day of fasting.</p>
+      <ul class="guide-list">
+        <li>Contains 84 trace minerals including calcium, magnesium, and potassium</li>
+        <li>Use fine grain for cooking and coarse grain as a finishing salt</li>
+        <li>Season throughout the cooking process, not just at the end</li>
+        <li>Start with less — you can always add more after tasting</li>
+        <li>Recommended: ¼ to ½ teaspoon per serving at Iftar; ⅛ to ¼ tsp at Suhur</li>
+        <li>At Iftar, pair with a full glass of water to help restore electrolyte balance</li>
+      </ul>
+    </div>
+
+    <div class="guide-card">
+      <h3>👨‍👩‍👧‍👦 Scaling Meals for Ramadan Family Gatherings</h3>
+      <p>Iftar is a communal blessing — here's how to scale your recipes for the whole family or community gathering:</p>
+      <div class="scale-table-wrap">
+        <table>
+          <thead><tr><th>Servings</th><th>Protein</th><th>Grains/Starches</th><th>Vegetables</th><th>Sauces/Seasonings</th></tr></thead>
+          <tbody>
+            <tr><td>1 person (base)</td><td>5–6 oz</td><td>1 cup cooked</td><td>2 cups</td><td>As listed</td></tr>
+            <tr><td>2 persons</td><td>10–12 oz (×2)</td><td>2 cups cooked</td><td>3.5 cups</td><td>×1.75</td></tr>
+            <tr><td>4 persons</td><td>20–24 oz (×4)</td><td>4 cups cooked</td><td>7 cups</td><td>×3.5</td></tr>
+            <tr><td>6 persons</td><td>30–36 oz (×6)</td><td>6 cups cooked</td><td>10 cups</td><td>×5</td></tr>
+            <tr><td>10 persons (large Iftar)</td><td>50–60 oz</td><td>10 cups cooked</td><td>16 cups</td><td>×8</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warning-box"><strong>⚠️ Scaling Notes:</strong> For spices and seasonings, increase by 1.5–1.75× rather than exact multiples to avoid over-seasoning. Cooking times may increase by 10–20% for larger quantities. Taste before serving. For slow-cooked Iftar dishes (tagines, rendang, nihari), double cooking time when scaling beyond 6 servings.</div>
+    </div>
+
+    <div class="guide-card">
+      <h3>🕌 Ramadan Kitchen Adab (Islamic Etiquette)</h3>
+      <p>The Ramadan kitchen is a place of barakah. These practices bring blessings to your food and your family:</p>
+      <ul class="guide-list">
+        <li><strong>Begin with Bismillah:</strong> Say "Bismillah Ar-Rahman Ar-Raheem" before cooking, before eating Suhur, and before breaking fast at Iftar.</li>
+        <li><strong>Niyyah (Intention):</strong> Make the intention that your Suhur is an act of worship — the Prophet ﷺ said Suhur has barakah in it.</li>
+        <li><strong>Break Fast with Dates:</strong> Follow the Sunnah — break Iftar with an odd number of dates (1, 3, or 5) and water before eating the main meal.</li>
+        <li><strong>Avoid Israaf (Waste):</strong> Cook mindfully. Ramadan is not a month of excess — prepare what you need and share leftovers with neighbors or those in need.</li>
+        <li><strong>Du'a at Iftar:</strong> Make du'a when breaking fast — "Allahumma laka sumtu wa bika aamantu wa 'alaika tawakkaltu wa 'ala rizqika aftartu."</li>
+        <li><strong>Halal Sourcing:</strong> Verify all meat is from certified halal butchers. Check labels for hidden non-halal ingredients in sauces and seasonings.</li>
+        <li><strong>Cleanliness:</strong> Maintain the highest standards of taharah (cleanliness) in your kitchen throughout Ramadan.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ SUHUR SECTION ══ -->
+  <div class="guide-section" id="suhur-section">
+    <div class="section-hero suhur">
+      <h2>🌅 Suhur Cooking Principles</h2>
+      <p>The pre-dawn meal is a Sunnah with barakah. Cook smart — foods that sustain energy, maintain hydration, and prevent hunger through even the longest fasting days.</p>
+    </div>
+
+    <div class="guide-card">
+      <h3>⏱️ The 15-Minute Suhur Rule</h3>
+      <p>You don't have much time before Fajr — and cooking a full meal at 3–4am is a challenge. Here's how to prepare fast Suhur meals without sacrificing nutrition:</p>
+      <ul class="guide-list">
+        <li><strong>Prep the Night Before:</strong> Soak oats, hard-boil eggs, cook rice, and prep vegetables during Tarawih break. Morning assembly takes 5 minutes.</li>
+        <li><strong>Batch Cook Proteins:</strong> Cook chicken or beef on Sunday for the whole week. Reheat in 3 minutes at Suhur.</li>
+        <li><strong>Overnight Oats:</strong> The ultimate Suhur hack — combine oats, milk, and toppings in a jar before bed. Ready in seconds.</li>
+        <li><strong>Keep Ingredients Accessible:</strong> Place Suhur foods at eye level in the fridge and pantry. Dates, nuts, and bread should be on the counter.</li>
+        <li><strong>Set a Timer:</strong> Wake up 30 minutes before Fajr — 15 for Suhur, 15 for prayer. Consistency builds habit.</li>
+      </ul>
+    </div>
+
+    <div class="guide-card">
+      <h3>🥗 Suhur Food Principles — Sustain the Fast</h3>
+      <p>Choose foods that provide slow, steady energy release and maintain satiety. Avoid high-sugar, high-sodium, and highly processed foods that cause energy crashes.</p>
+      <ul class="guide-list">
+        <li><strong>Complex Carbohydrates:</strong> Oats, brown rice, whole wheat bread, and sweet potatoes digest slowly — providing energy for hours.</li>
+        <li><strong>High-Quality Protein:</strong> Eggs, Greek yogurt, halal meat, lentils, and legumes maintain muscle and satiety through the fast.</li>
+        <li><strong>Healthy Fats:</strong> Avocado, olive oil, nuts, and nut butters provide long-burning fuel and fat-soluble vitamin absorption.</li>
+        <li><strong>Fiber-Rich Foods:</strong> Fruits, vegetables, and whole grains slow digestion — extending the feeling of fullness.</li>
+        <li><strong>Hydration-Rich Foods:</strong> Cucumber, yogurt, milk, fruits — supplement your water intake through food.</li>
+        <li><strong>Dates:</strong> 2–3 dates at Suhur provide natural sugars, potassium, and fiber — a Sunnah with scientifically proven benefits.</li>
+      </ul>
+      <div class="warning-box"><strong>⚠️ Avoid at Suhur:</strong> Salty, heavily spiced, or fried foods increase thirst during the fast. Caffeinated drinks (coffee, strong tea) cause dehydration. Very sweet foods cause blood sugar spikes and crashes.</div>
+    </div>
+
+    <div class="guide-card">
+      <h3>💧 Hydration Strategy for Suhur</h3>
+      <p>You need to hydrate strategically at Suhur to maintain good health through the fasting hours. Don't just drink — hydrate smart:</p>
+      <ul class="guide-list">
+        <li>Drink at least 2–3 full glasses of water during Suhur (not all at once — spread over 15–20 minutes)</li>
+        <li>Include one glass with a pinch of Himalayan salt and lemon to create a natural electrolyte drink</li>
+        <li>Coconut water is an excellent natural electrolyte source at Suhur</li>
+        <li>Warm herbal teas (chamomile, ginger, peppermint) hydrate while calming the digestive system</li>
+        <li>Avoid carbonated drinks — they cause bloating and false fullness</li>
+        <li>Eat hydrating foods: cucumber, watermelon, yogurt, porridge</li>
+      </ul>
+    </div>
+
+    <div class="guide-card">
+      <h3>🍳 Suhur Cooking Techniques</h3>
+      <ul class="guide-list">
+        <li><strong>Eggs — Any Style:</strong> Scrambled (2 min), boiled (10 min), omelette (5 min). High protein, quick to make.</li>
+        <li><strong>Porridge/Congee:</strong> Soak oats or rice overnight. Microwave in 3 minutes or simmer 5 minutes. Add toppings.</li>
+        <li><strong>Wraps & Sandwiches:</strong> Assemble in 3 minutes from pre-cooked or ready ingredients. High satiety per minute of prep.</li>
+        <li><strong>Smoothie Bowls:</strong> Blend in 60 seconds. Add toppings. Complete nutrition in under 2 minutes.</li>
+        <li><strong>Reheated Rice Dishes:</strong> Yesterday's rice becomes today's Suhur with an egg and some soy sauce. Never waste rice.</li>
+        <li><strong>Internal Temperatures:</strong> Eggs fully set at 160°F. Reheated chicken must reach 165°F before eating.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ IFTAR SECTION ══ -->
+  <div class="guide-section" id="iftar-section">
+    <div class="section-hero iftar">
+      <h2>🌇 Iftar Cooking Principles</h2>
+      <p>Iftar is the blessed breaking of the fast. Cook with intention, feed with generosity, and nourish the body and soul after a day of worship through fasting.</p>
+    </div>
+
+    <div class="guide-card">
+      <h3>🕌 The Two-Phase Iftar</h3>
+      <p>The Islamic tradition of breaking fast follows a beautiful, health-aligned sequence. Understanding this helps you cook and serve Iftar correctly:</p>
+      <ul class="guide-list">
+        <li><strong>Phase 1 — Breaking Fast (Before Maghrib Prayer):</strong> 1–3 dates + water. Optionally: light soup or juice. This raises blood sugar gently and prevents overeating the main meal.</li>
+        <li><strong>Phase 2 — Main Iftar Meal (After Maghrib Prayer):</strong> Full balanced meal with protein, complex carbohydrates, and vegetables. Allow 15–20 minutes after breaking fast before eating the main course.</li>
+        <li><strong>Why This Matters:</strong> Eating the main course immediately after fasting overwhelms the digestive system. The two-phase approach is both Sunnah and medically sound.</li>
+        <li><strong>Portion Control:</strong> The Prophet ﷺ said: "A third for food, a third for water, a third for breath." Avoid overeating at Iftar even though hunger is intense.</li>
+        <li><strong>Desserts:</strong> Traditional Ramadan sweets (basbousa, qatayef, kunafa) are best served after Tarawih prayer, not immediately after Iftar — giving digestion time to occur.</li>
+      </ul>
+    </div>
+
+    <div class="guide-card">
+      <h3>⏰ Time-Saving Iftar Batch Prep</h3>
+      <p>The hour before Iftar is precious — you're fasting, the family is home, and time is short. Plan your cooking so the meal is ready before Maghrib adhan.</p>
+      <ul class="guide-list">
+        <li><strong>Morning Slow Cooking:</strong> Start tagines, nihari, rendang, and lamb shanks in the morning. They cook all day and are ready for Iftar with zero last-minute effort.</li>
+        <li><strong>Soups in 30 Minutes:</strong> Harira, lentil shorba, and chicken soup can be made fresh in 30 minutes. Start 45 minutes before Iftar time.</li>
+        <li><strong>Rice in 15–20 Minutes:</strong> Basmati rice, couscous, and bulgur are all fast. Time these for the last 20 minutes before Iftar.</li>
+        <li><strong>Batch Cook Sauces:</strong> Tikka masala base, tomato sauce, and curry base can be made on weekends and frozen in portions.</li>
+        <li><strong>Salads Ahead:</strong> Fattoush, tabbouleh, and shepherd salad can be prepped 2–3 hours before Iftar (hold the dressing until serving).</li>
+        <li><strong>Designate Roles:</strong> In family cooking, one person handles soup, one handles main, one handles salad. Iftar comes together in 20 minutes.</li>
+      </ul>
+    </div>
+
+    <div class="guide-card">
+      <h3>🥩 Halal Protein Cooking Guidelines for Iftar</h3>
+      <ul class="guide-list">
+        <li><strong>Chicken:</strong> Internal temperature 165°F. Rest 5 minutes before serving. Thighs are more forgiving than breast for long cooking methods.</li>
+        <li><strong>Lamb:</strong> Medium 145°F, well-done 160°F. Rest 10 minutes. Slow-cooked lamb for Iftar should be fork-tender after 2+ hours.</li>
+        <li><strong>Beef:</strong> Medium 145°F. Ground beef always 160°F minimum. Slow-cooked beef for rendang/nihari needs 2–3 hours minimum.</li>
+        <li><strong>Fish:</strong> 145°F internal temp. Flesh flakes easily with fork. Fish cooks in 10–15 minutes — best saved for last-minute cooking.</li>
+        <li><strong>Halal Verification:</strong> Purchase from certified halal butchers. Check sauces and marinades for hidden non-halal ingredients.</li>
+        <li><strong>Cross-Contamination:</strong> Keep separate cutting boards for meat and vegetables. Wash hands between handling different proteins.</li>
+      </ul>
+    </div>
+
+    <div class="guide-card">
+      <h3>🌿 Iftar Nutrition — Replenishing After the Fast</h3>
+      <p>Your body needs specific nutrients after a full day of fasting. Iftar cooking should prioritize these:</p>
+      <ul class="guide-list">
+        <li><strong>Electrolytes First:</strong> Dates + water immediately restore sodium, potassium, and magnesium depleted during fasting.</li>
+        <li><strong>Rehydration Foods:</strong> Soups, broths, and water-rich vegetables (cucumber, tomatoes) at the start of Iftar.</li>
+        <li><strong>Quality Protein:</strong> 35–45g protein at Iftar supports muscle recovery and prevents muscle breakdown from extended fasting.</li>
+        <li><strong>Complex Carbohydrates:</strong> Brown rice, whole wheat, lentils, and legumes for sustained evening energy — especially important before Tarawih prayer.</li>
+        <li><strong>Avoid:</strong> Deep-fried heavy starters, excessive sugar, carbonated drinks, and overly salty foods — all common Ramadan pitfalls that harm rather than nourish.</li>
+      </ul>
+      <div class="warning-box"><strong>🌙 Ramadan Nutrition Reminder:</strong> The goal of Ramadan cooking is to nourish worship, not to compensate for fasting with excessive food. "Eat from the good things We have provided you" (Quran 2:172).</div>
+    </div>
+  </div>
+
+  <!-- ══ RECIPES SECTION ══ -->
+  <div class="guide-section" id="recipes-section">
+    <div class="section-hero general">
+      <h2>📋 Detailed Recipe Instructions</h2>
+      <p>Complete Suhur and Iftar recipes for all 4 weeks of Ramadan — step-by-step instructions for halal, wholesome cooking.</p>
+    </div>
+
+    <div class="recipe-tabs">
+      <button class="r-tab suhur-r active" onclick="showRecipes('suhur')">🌅 Suhur Recipes</button>
+      <button class="r-tab iftar-r" onclick="showRecipes('iftar')">🌇 Iftar Recipes</button>
+    </div>
+
+    <!-- Suhur Recipes -->
+    <div class="recipe-section active" id="suhur-recipes">
+
+      <div class="week-header">Week 1 — Suhur Recipes</div>
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Monday</div><h4>Oatmeal with Dates, Almonds & Honey</h4><ol class="recipe-steps"><li>Bring 1.5 cups water to boil. Add pinch of Himalayan salt and ½ cup rolled oats.</li><li>Reduce heat and simmer 5 minutes, stirring occasionally until creamy.</li><li>Pit and roughly chop 3 Medjool dates. Add to oats with cinnamon.</li><li>Transfer to bowl. Top with sliced almonds and drizzle of raw honey.</li><li>Serve with 2 full glasses of water on the side.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Tuesday</div><h4>Egg & Avocado Whole Wheat Toast</h4><ol class="recipe-steps"><li>Bring water to boil. Add 2 eggs and boil 8–10 minutes for hard-boiled (or 6–7 for soft-boiled).</li><li>Toast 2 slices whole wheat bread until golden.</li><li>Halve avocado, remove pit, scoop onto toast and mash gently with fork.</li><li>Season avocado with Himalayan salt, cumin, and lemon juice.</li><li>Slice eggs and place on top. Sprinkle with chilli flakes if desired.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Wednesday</div><h4>Masala Omelette with Whole Wheat Roti</h4><ol class="recipe-steps"><li>Finely dice ¼ onion, ½ tomato, and ½ green chilli. Warm roti or whole wheat tortilla.</li><li>Whisk 3 eggs with pinch of Himalayan salt, cumin, and black pepper.</li><li>Heat 1 tsp olive oil in pan over medium heat. Add diced vegetables, cook 2 minutes.</li><li>Pour egg mixture over vegetables. Cook until edges set, then fold omelette.</li><li>Flip, cook 1 more minute. Serve hot with roti and a glass of warm milk or water.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Thursday</div><h4>Brown Rice Congee with Soft-Boiled Egg</h4><ol class="recipe-steps"><li>Night before: soak ½ cup brown rice in water. In the morning, drain and add to pot.</li><li>Add 3 cups water or light chicken broth. Bring to boil.</li><li>Reduce heat, simmer 20–25 minutes until rice breaks down into porridge consistency.</li><li>Soft-boil 1 egg (6 minutes), peel carefully.</li><li>Ladle congee into bowl. Top with egg, sliced spring onion, ginger, and sesame oil drizzle.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Friday</div><h4>Overnight Oats with Chia & Mango</h4><ol class="recipe-steps"><li>The night before: combine ½ cup rolled oats, 1 tbsp chia seeds, ¾ cup coconut milk.</li><li>Add 1 tsp honey and a pinch of cinnamon. Stir well.</li><li>Cover and refrigerate overnight (minimum 6 hours).</li><li>At Suhur: dice fresh mango. Remove oats from fridge.</li><li>Top with mango, a handful of nuts. Add splash more milk if too thick. Ready in 60 seconds.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Saturday</div><h4>Greek Yogurt Parfait with Berries & Granola</h4><ol class="recipe-steps"><li>Rinse fresh or thaw frozen mixed berries (strawberries, blueberries, raspberries).</li><li>In a bowl or glass, layer ¾ cup full-fat Greek yogurt as the base.</li><li>Add ¼ cup halal granola as the second layer.</li><li>Top with mixed berries, 1 tbsp chia seeds, and a drizzle of honey.</li><li>Serve immediately. Total prep time: 3 minutes.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Sunday</div><h4>Red Lentil Soup with Whole Grain Bread</h4><ol class="recipe-steps"><li>Sauté ½ diced onion and 2 garlic cloves in olive oil until soft (5 minutes).</li><li>Add ½ cup red lentils, 1 tsp cumin, ½ tsp turmeric, 2 cups vegetable broth.</li><li>Bring to boil, reduce heat, simmer 15–18 minutes until lentils are completely soft.</li><li>Use immersion blender to blend half the soup for a creamy-chunky texture.</li><li>Squeeze lemon juice, adjust salt. Serve with whole grain bread and olive oil.</li></ol></div>
+
+      <div class="week-header">Week 2 — Suhur Recipes</div>
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Monday</div><h4>Quinoa Porridge with Almond Milk & Dates</h4><ol class="recipe-steps"><li>Rinse ½ cup quinoa thoroughly under cold water.</li><li>Combine quinoa with 1 cup almond milk and ½ cup water in saucepan.</li><li>Bring to boil, then simmer covered 12–15 minutes until liquid is absorbed.</li><li>Roughly chop 3 Medjool dates and a handful of walnuts.</li><li>Fluff quinoa with fork. Add dates, walnuts, cinnamon, and maple syrup. Serve warm.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Tuesday</div><h4>Tuna & Avocado Rice Bowl</h4><ol class="recipe-steps"><li>Reheat ¾ cup pre-cooked brown rice (2–3 minutes in microwave with splash of water).</li><li>Drain and flake 1 can halal tuna. Season with lemon juice and black pepper.</li><li>Slice ½ ripe avocado. Slice ½ cucumber into rounds.</li><li>Assemble bowl: rice base, tuna, avocado, cucumber.</li><li>Drizzle with olive oil and lemon. Sprinkle Himalayan salt. Serve with 2 glasses water.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Wednesday</div><h4>Halal Turkey & Cheese Wrap</h4><ol class="recipe-steps"><li>Warm a whole wheat tortilla in dry pan or microwave for 20 seconds.</li><li>Spread 2 tbsp hummus across the center of the tortilla.</li><li>Layer halal turkey slices (4–5), cheddar cheese, cucumber rounds, tomato slices.</li><li>Add a handful of baby spinach and a squeeze of lemon juice.</li><li>Roll tightly, slice in half diagonally. Serve with a glass of warm milk or water.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Thursday</div><h4>Shakshuka with Whole Wheat Bread</h4><ol class="recipe-steps"><li>Heat 1 tbsp olive oil in pan. Add ½ diced onion, 1 minced garlic clove.</li><li>Cook 3–4 minutes. Add 1 tsp cumin, 1 tsp paprika, stir 30 seconds.</li><li>Add 1 can diced tomatoes. Simmer 8 minutes until sauce thickens.</li><li>Make 2 wells in sauce. Crack 1 egg into each well. Cover, cook 5–7 minutes.</li><li>Season with Himalayan salt. Serve directly from pan with warm whole wheat bread.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Friday</div><h4>Labneh with Cucumber & Whole Wheat Toast</h4><ol class="recipe-steps"><li>Toast 2 slices whole wheat bread. Drizzle with olive oil.</li><li>Spread 4 tbsp labneh (strained yogurt) generously over toast.</li><li>Sprinkle 1 tsp za'atar over labneh.</li><li>Slice cucumber. Arrange on top of labneh. Add cherry tomatoes if available.</li><li>Drizzle with extra virgin olive oil. Season with Himalayan salt. Serve immediately.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Saturday</div><h4>Smoked Halal Salmon Bagel</h4><ol class="recipe-steps"><li>Slice whole wheat bagel in half. Toast to preferred doneness.</li><li>Spread cream cheese generously on both halves.</li><li>Layer halal smoked salmon over cream cheese on bottom half.</li><li>Add capers, thinly sliced red onion, and cucumber rounds.</li><li>Squeeze lemon juice over salmon. Close bagel or eat open-faced. Serve with water.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Sunday</div><h4>Foul Medames with Pita & Olive Oil</h4><ol class="recipe-steps"><li>Drain and rinse 1 can fava beans. Place in saucepan over medium heat.</li><li>Add 2 minced garlic cloves, 1 tsp cumin, juice of ½ lemon, and ¼ cup water.</li><li>Simmer 8–10 minutes, mashing some beans for creamier texture.</li><li>Season generously with Himalayan salt and black pepper.</li><li>Transfer to bowl. Drizzle with extra virgin olive oil. Serve with warm whole wheat pita.</li></ol></div>
+
+      <div class="week-header">Week 3 — Suhur Recipes</div>
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Monday</div><h4>Malaysian Chicken Porridge (Bubur Ayam)</h4><ol class="recipe-steps"><li>Night before: cook rice porridge by simmering 1 cup jasmine rice in 6 cups water 30–40 minutes.</li><li>Shred pre-cooked halal chicken breast into fine pieces.</li><li>At Suhur: reheat porridge, adding water if too thick. Season with Himalayan salt.</li><li>Finely slice fresh ginger and spring onions.</li><li>Serve porridge topped with shredded chicken, ginger, spring onion, and sesame oil drizzle.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Tuesday</div><h4>Nut Butter Banana Smoothie Bowl</h4><ol class="recipe-steps"><li>Blend 1 banana, ½ cup Greek yogurt, ¼ cup oat milk until smooth.</li><li>Pour thick smoothie into bowl (add less liquid for thicker consistency).</li><li>Top with 2 tbsp almond butter, sliced kiwi, a handful of granola.</li><li>Sprinkle 1 tbsp chia seeds and drizzle 1 tsp honey.</li><li>Eat immediately. Serve with a full glass of water or coconut water.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Wednesday</div><h4>Halal Beef & Vegetable Soup</h4><ol class="recipe-steps"><li>Pre-cook this the evening before. Brown small beef chunks in olive oil.</li><li>Add diced carrots, potatoes, celery, and 4 cups beef broth.</li><li>Add bay leaf, Himalayan salt, black pepper, and cumin.</li><li>Simmer 30–40 minutes until beef and vegetables are tender.</li><li>At Suhur: reheat thoroughly. Serve with whole wheat bread. A warming, hydrating Suhur.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Thursday</div><h4>Muesli with Full-Fat Milk & Fresh Fruit</h4><ol class="recipe-steps"><li>Measure ¾ cup muesli (oats, nuts, dried fruits) into a bowl.</li><li>Add ¾ cup full-fat milk. Let soak 2–3 minutes for softer texture.</li><li>Slice a fresh banana and any other available fruit.</li><li>Add fruit to bowl. Drizzle with 1 tsp honey if desired.</li><li>No cooking required. Ready in under 3 minutes. Serve with dates on the side.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Friday</div><h4>Date & Walnut Energy Balls (Prep Sunday)</h4><ol class="recipe-steps"><li>In food processor, combine 15 pitted Medjool dates, 1 cup walnuts, ½ cup rolled oats.</li><li>Add 2 tbsp shredded coconut, 1 tsp cinnamon. Pulse until sticky mixture forms.</li><li>Roll into 12 balls using damp hands. Coat in shredded coconut.</li><li>Refrigerate in airtight container up to 1 week.</li><li>At Suhur: grab 3–4 balls with a glass of warm milk. Fastest, healthiest Suhur.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Saturday</div><h4>French Toast with Honey & Strawberries</h4><ol class="recipe-steps"><li>Whisk 2 eggs with 3 tbsp milk, 1 tsp cinnamon, and pinch of Himalayan salt.</li><li>Dip 2 slices whole wheat bread in egg mixture, coating both sides.</li><li>Heat 1 tbsp halal butter in pan over medium heat until foaming.</li><li>Cook bread 2–3 minutes per side until golden and cooked through.</li><li>Slice fresh strawberries. Serve French toast topped with strawberries and drizzle of raw honey.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Sunday</div><h4>High-Protein Smoothie Bowl</h4><ol class="recipe-steps"><li>Blend ¾ cup full-fat Greek yogurt, 1 frozen banana, 2 tbsp almond butter, ¼ cup milk.</li><li>Pour into bowl — mixture should be very thick (spoonable, not drinkable).</li><li>Top with protein-rich granola, sliced fresh fruit, 1 tbsp flax seeds.</li><li>Drizzle with honey. Add 2–3 dates on the side.</li><li>Drink 2 glasses of water alongside this Suhur for optimal hydration.</li></ol></div>
+
+      <div class="week-header">Week 4 — Suhur Recipes</div>
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Monday</div><h4>Chicken & Vegetable Fried Brown Rice</h4><ol class="recipe-steps"><li>Use day-old cold brown rice (fresh rice becomes mushy). Dice pre-cooked chicken.</li><li>Heat wok over high heat. Add 1 tbsp avocado oil.</li><li>Add diced carrots and peas, stir-fry 2 minutes.</li><li>Push vegetables aside. Scramble 1 egg in the pan.</li><li>Add rice and chicken. Season with soy sauce, sesame oil, Himalayan salt. Toss 3 minutes.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Tuesday</div><h4>Lamb & Vegetable Stew with Basmati Rice</h4><ol class="recipe-steps"><li>Prepare this the evening before. Brown diced lamb in coconut oil with Himalayan salt.</li><li>Add cubed sweet potato, chickpeas, diced tomato, 1 tsp cumin, 1 tsp coriander.</li><li>Add 2 cups lamb broth. Simmer 45 minutes until lamb is tender.</li><li>Cook basmati rice: 1 cup rice to 1.5 cups water, 15 minutes, covered.</li><li>At Suhur: reheat stew. Serve over rice. Most substantial Suhur for long fasting days.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Wednesday</div><h4>Baked Beans on Toast with Poached Eggs</h4><ol class="recipe-steps"><li>Open 1 can halal baked beans. Heat in saucepan over medium heat, stirring 3–4 minutes.</li><li>Toast 2 slices whole wheat bread. Place on plate.</li><li>Bring small pot of water to gentle simmer. Add 1 tsp white vinegar.</li><li>Crack 2 eggs into water. Poach 3–4 minutes for soft-set yolk.</li><li>Pour beans over toast. Place poached eggs on top. Season with Himalayan salt and pepper.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Thursday</div><h4>Halal Beef Kofta with Hummus & Pita</h4><ol class="recipe-steps"><li>Prepare kofta the evening before. Mix ground beef with onion, cumin, coriander, salt.</li><li>Form into small oval shapes. Pan-fry or grill 6–8 minutes until 160°F.</li><li>Refrigerate when cooled. At Suhur: reheat in microwave 2 minutes or pan 3 minutes.</li><li>Warm whole wheat pita in oven or pan for 1 minute.</li><li>Serve kofta with hummus, sliced cucumber, and tomato. Protein-packed Suhur in 5 minutes.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Friday</div><h4>Chicken Nasi Lemak (Ramadan Style)</h4><ol class="recipe-steps"><li>Night before: cook rice with coconut milk (replace ¼ of water with coconut milk). Refrigerate.</li><li>Prepare chicken rendang or simple fried chicken the evening before.</li><li>Hard-boil 1–2 eggs. Slice cucumber.</li><li>At Suhur: reheat rice and chicken in microwave or pan.</li><li>Assemble: coconut rice, chicken, boiled egg, cucumber, mild sambal on the side.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Saturday</div><h4>Peanut Butter & Banana Whole Grain Wrap</h4><ol class="recipe-steps"><li>Warm a large whole grain tortilla for 15–20 seconds in microwave.</li><li>Spread 3 tbsp natural peanut butter across center of tortilla.</li><li>Peel and slice 1 medium banana lengthwise. Place on peanut butter.</li><li>Drizzle with 1 tsp honey. Sprinkle 1 tbsp chia seeds.</li><li>Roll tightly and slice in half. Zero cooking. Ready in 2 minutes. Serve with warm milk.</li></ol></div>
+
+      <div class="recipe-card suhur-recipe"><div class="recipe-day">Sunday</div><h4>Dates, Warm Milk & Nut Mix</h4><ol class="recipe-steps"><li>Pit 5 Medjool dates. Arrange on plate.</li><li>Heat 1 cup halal milk with pinch of turmeric and cinnamon until warm (not boiling).</li><li>Combine a small bowl of mixed nuts: almonds, walnuts, cashews, pistachios.</li><li>Add a handful of dried figs or apricots to the nut mix.</li><li>When time is shortest, this is your Suhur. Dates, warm milk, and nuts are deeply blessed.</li></ol></div>
+
+    </div><!-- end suhur recipes -->
+
+    <!-- Iftar Recipes -->
+    <div class="recipe-section" id="iftar-recipes">
+
+      <div class="week-header">Week 1 — Iftar Recipes</div>
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Monday</div><h4>Harira Soup → Chicken Shawarma Bowl</h4><ol class="recipe-steps"><li>For harira: sauté onion, tomatoes, cinnamon, ginger, cumin in olive oil. Add lentils and chickpeas, simmer 20 minutes. Add lemon and cilantro to finish.</li><li>Marinate chicken in shawarma spices (cumin, coriander, turmeric, cardamom), olive oil, lemon for 30+ minutes (or overnight).</li><li>Cook rice or vermicelli noodles. Prepare garlic yogurt sauce.</li><li>Break fast with 3 dates and water. After Maghrib: serve harira soup first.</li><li>Grill or pan-cook shawarma chicken 6–7 min per side. Slice and serve over rice with yogurt sauce and salad.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Tuesday</div><h4>3 Dates + Water → Lamb Biryani</h4><ol class="recipe-steps"><li>Morning prep: marinate lamb in yogurt, biryani masala, salt, saffron for 2+ hours.</li><li>Parboil basmati rice in salted water for 8 minutes. Drain well.</li><li>Brown lamb in ghee. Layer in pot: lamb, rice, fried onions, saffron milk, mint.</li><li>Seal pot tightly. Cook on low heat (dum) for 25–30 minutes.</li><li>Break fast with dates + water. After Maghrib: serve biryani with cucumber raita and fresh salad.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Wednesday</div><h4>Samosas → Chicken Tikka Masala with Naan</h4><ol class="recipe-steps"><li>Marinate chicken pieces in yogurt, garam masala, turmeric, red chilli for 1+ hour.</li><li>Grill or bake chicken until charred at edges (400°F, 20 minutes). Cut into pieces.</li><li>Make tikka masala sauce: sauté onion, ginger, garlic. Add tomato puree, cream, spices. Simmer 15 minutes.</li><li>Add chicken to sauce. Simmer 10 minutes. Cook basmati rice.</li><li>Break fast with samosas (baked). After Maghrib: serve tikka masala over rice with garlic naan.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Thursday</div><h4>Dates → Beef Shawarma Plate</h4><ol class="recipe-steps"><li>Marinate sliced beef in cumin, coriander, paprika, cinnamon, olive oil, lemon (2+ hours or overnight).</li><li>Prepare tabbouleh: bulgur, parsley, tomatoes, lemon, olive oil, mint. Set aside.</li><li>Warm and crisp pita bread. Prepare hummus and pickled vegetables.</li><li>Cook marinated beef in very hot pan 3–4 minutes until caramelized.</li><li>Break fast with 3 dates. After Maghrib: assemble plate with beef, hummus, tabbouleh, pita, pickles.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Friday</div><h4>Fattoush → Grilled Fish with Saffron Rice</h4><ol class="recipe-steps"><li>Make fattoush: tear stale pita and toast until crispy. Combine with tomatoes, cucumber, radish, parsley, lemon dressing, sumac. Add pita just before serving.</li><li>Cook saffron rice: steep saffron in warm water. Cook basmati with saffron water for beautiful color.</li><li>Marinate fish fillets in harissa, olive oil, lemon, salt.</li><li>Grill fish 3–5 minutes per side until cooked through (145°F internal).</li><li>Break fast with dates. After Maghrib: serve fattoush, then fish over saffron rice with tahini.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Saturday</div><h4>Shorba → Slow-Cooked Lamb Shanks</h4><ol class="recipe-steps"><li>Morning: brown lamb shanks in olive oil on all sides. Transfer to slow cooker or heavy pot.</li><li>Make shorba broth: simmer lamb bones or stock with cumin, ginger, lemon, cilantro for Iftar soup.</li><li>For shanks: add onion, garlic, cinnamon, tomatoes, 2 cups broth. Cook low 4–6 hours until falling off bone.</li><li>Prepare couscous: pour boiling water or broth over couscous, cover 5 minutes, fluff.</li><li>Break fast with shorba. After Maghrib: serve lamb shanks over couscous with roasted vegetables.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Sunday</div><h4>Dates → Chicken Mandi Rice</h4><ol class="recipe-steps"><li>Season whole chicken with mandi spices (cumin, coriander, black lime, cloves, cardamom, turmeric).</li><li>Slow roast chicken at 325°F for 2 hours, or smoke if possible.</li><li>Cook mandi rice: sauté onion, add rice, raisins, mandi spice. Cook in chicken broth 20 minutes.</li><li>Prepare dakous (tomato sauce): blend tomatoes, garlic, cumin, cilantro, salt. Simmer 10 minutes.</li><li>Break fast with 3 dates. After Maghrib: serve chicken over mandi rice with dakous and yogurt.</li></ol></div>
+
+      <div class="week-header">Week 2 — Iftar Recipes</div>
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Monday</div><h4>Dates → Moroccan Chicken Tagine with Couscous</h4><ol class="recipe-steps"><li>Season chicken with ras el hanout, Himalayan salt, olive oil. Brown in tagine pot or Dutch oven.</li><li>Add sliced onion, preserved lemon, olives, dried apricots, chickpeas, and ½ cup water.</li><li>Cover and cook low heat 35–40 minutes until chicken is very tender.</li><li>Prepare whole wheat couscous: pour boiling broth over, cover 5 minutes, fluff with fork.</li><li>Break fast with dates. After Maghrib: serve tagine over couscous. Garnish with toasted almonds.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Tuesday</div><h4>Lentil Soup → Turkey Kofta with Quinoa</h4><ol class="recipe-steps"><li>Make lentil soup: sauté onion and garlic, add lentils, cumin, turmeric, broth. Simmer 20 minutes. Add lemon.</li><li>Mix ground turkey with minced onion, cumin, allspice, parsley, Himalayan salt. Form into oval koftas.</li><li>Cook quinoa in vegetable broth (15 minutes). Prepare shepherd salad: tomato, cucumber, parsley, lemon.</li><li>Grill or pan-fry koftas until 165°F (10–12 minutes). Keep warm.</li><li>Break fast with soup. After Maghrib: serve koftas over quinoa with salad and yogurt dip.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Wednesday</div><h4>Dates → Beef Rendang with Coconut Rice</h4><ol class="recipe-steps"><li>Morning: brown beef chunks. Make rendang paste (lemongrass, galangal, chilies, shallots, garlic).</li><li>Fry paste until fragrant. Add beef, coconut milk, kaffir lime leaves, turmeric leaf.</li><li>Simmer uncovered on low heat 2–3 hours, stirring occasionally, until sauce is thick and beef is dark.</li><li>Cook jasmine rice using 50/50 water and coconut milk for coconut rice.</li><li>Break fast with dates. After Maghrib: serve rendang over coconut rice. Garnish with fried shallots.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Thursday</div><h4>Dates → Chicken Biryani (Family Style)</h4><ol class="recipe-steps"><li>Day before: marinate chicken in yogurt, biryani masala, whole spices, chilli, salt.</li><li>Parboil basmati rice to 70% cooked. Drain. Caramelize 2 large onions in ghee until very dark.</li><li>Layer in pot: half rice, all chicken with marinade, fried onions, saffron milk, mint, the rest of rice.</li><li>Seal with foil, then lid. Cook on low heat 30–35 minutes (dum method).</li><li>Break fast with dates and water. Serve biryani with raita, boiled egg, and fresh salad.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Friday</div><h4>Dates → Grilled Salmon with Farro</h4><ol class="recipe-steps"><li>Cook farro in vegetable broth 30–35 minutes until tender. Set aside to cool slightly.</li><li>Make farro tabbouleh: combine with parsley, mint, cherry tomatoes, cucumber, lemon, olive oil.</li><li>Season salmon fillets with mixed herbs, Himalayan salt, lemon zest, olive oil.</li><li>Grill salmon 4–5 minutes per side until 145°F internal temperature.</li><li>Break fast with dates. After Maghrib: serve salmon over farro tabbouleh with lemon wedges.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Saturday</div><h4>Harira → Lamb Kebabs with Bulgur</h4><ol class="recipe-steps"><li>Make harira: sauté onion, add lamb mince, tomatoes, lentils, chickpeas, spices, cilantro. Simmer 25 minutes.</li><li>Mix ground lamb with red pepper flakes, paprika, minced onion, parsley, Himalayan salt. Squeeze to blend well.</li><li>Form around flat skewers or into sausage shapes. Chill 15 minutes.</li><li>Cook bulgur in boiling water, drain, fluff. Prepare shepherd salad.</li><li>Break fast with harira. After Maghrib: grill kebabs 8–10 minutes. Serve over bulgur with salad and labneh.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Sunday</div><h4>Dates → Special Chicken Machboos</h4><ol class="recipe-steps"><li>Fry whole chicken pieces in ghee until golden. Remove from pot.</li><li>Sauté sliced onion until caramelized. Add machboos spice blend, tomato paste, dried limes (loomi).</li><li>Add washed basmati rice, chicken broth. Lay chicken pieces on top of rice.</li><li>Cover and cook on low heat 20–25 minutes until rice is done and chicken is cooked through.</li><li>Break fast with dates. After Maghrib: serve machboos with dakous tomato sauce and cucumber salad.</li></ol></div>
+
+      <div class="week-header">Week 3 — Iftar Recipes</div>
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Monday</div><h4>Dates → Nihari (Slow-Cooked Beef Shank Stew)</h4><ol class="recipe-steps"><li>Morning: heat ghee, add whole spices (cardamom, cloves, cinnamon). Add sliced onion, cook until brown.</li><li>Add beef shank pieces, nihari masala, ginger paste, garlic paste. Brown well.</li><li>Add 4 cups water. Cook covered 3–4 hours on low heat until beef is falling off bone.</li><li>Mix 2 tbsp whole wheat flour with water. Stir into stew to thicken. Simmer 20 more minutes.</li><li>Break fast with dates. After Maghrib: serve nihari with garlic naan, sliced ginger, lime, and cilantro.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Tuesday</div><h4>Lentil Soup → Mediterranean Fish Bake</h4><ol class="recipe-steps"><li>Make soup: simmer lentils with garlic, cumin, lemon, olive oil for 20 minutes. Blend partially.</li><li>Prepare orzo: cook in salted water 8 minutes, toss with olive oil and lemon when done.</li><li>Season sea bass or cod with oregano, garlic, olive oil, tomatoes, olives, Himalayan salt.</li><li>Bake fish in oven at 400°F for 15–18 minutes until flesh flakes easily.</li><li>Break fast with soup. After Maghrib: serve fish with orzo and Greek salad alongside.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Wednesday</div><h4>Soup → Halal Beef Bulgogi Bowl</h4><ol class="recipe-steps"><li>Marinate thinly sliced beef in halal soy sauce, sesame oil, grated pear or apple, ginger, garlic, 20 minutes minimum.</li><li>Cook white rice. Prepare kimchi rice option by mixing cooked rice with chopped kimchi.</li><li>Cook shelled edamame in boiling water 3–4 minutes.</li><li>Stir-fry beef in very hot pan 3–4 minutes until caramelized and fragrant.</li><li>Break fast with light soup. After Maghrib: assemble bowl with rice, beef, edamame. Garnish with sesame seeds.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Thursday</div><h4>Dates → Slow-Roasted Lamb Ouzi</h4><ol class="recipe-steps"><li>Morning: season whole leg of lamb generously with cumin, coriander, turmeric, Himalayan salt, garlic, yogurt.</li><li>Place in deep roasting pan with 1 cup water. Cover tightly with foil. Roast at 325°F for 3–4 hours.</li><li>Cook fragrant rice: sauté vermicelli in ghee until golden. Add rice, broth, spices. Cook 20 minutes.</li><li>One hour before Iftar: uncover lamb and increase heat to 400°F for caramelized top.</li><li>Break fast with dates. Serve shredded lamb over rice. Garnish with pine nuts, fried onions, yogurt.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Friday</div><h4>Shorba → Chicken Curry with Roti</h4><ol class="recipe-steps"><li>Make shorba: simmer chicken broth with ginger, coriander, lemon, salt. Keep warm.</li><li>For curry: sauté onion, ginger, garlic in coconut oil until golden.</li><li>Add curry paste or powder, tomatoes, coconut milk. Simmer 10 minutes.</li><li>Add chicken pieces, cook 20–25 minutes until tender. Prepare whole wheat roti.</li><li>Break fast with shorba. After Maghrib: serve chicken curry with roti, coconut chutney, and salad.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Saturday</div><h4>Dates → Grilled Swordfish with Quinoa Tabbouleh</h4><ol class="recipe-steps"><li>Cook quinoa in water (15 minutes). Let cool completely to room temperature.</li><li>Make quinoa tabbouleh: combine cooled quinoa, masses of chopped parsley, tomatoes, cucumber, mint, lemon, olive oil.</li><li>Season swordfish steaks with Himalayan salt, olive oil, lemon. Let rest 10 minutes.</li><li>Grill swordfish 4–5 minutes per side until cooked through (145°F).</li><li>Break fast with dates. After Maghrib: serve grilled swordfish with quinoa tabbouleh and hummus.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Sunday</div><h4>Dates → Moroccan Lamb & Prune Tagine</h4><ol class="recipe-steps"><li>Morning: season lamb shoulder pieces with ras el hanout, ginger, cinnamon, salt. Brown in olive oil.</li><li>Add sliced onion, honey, pitted prunes, saffron, 1 cup water. Cover and cook 2 hours on low.</li><li>Uncover last 30 minutes to reduce and thicken sauce. Adjust seasoning.</li><li>Cook saffron couscous: steep saffron in warm water, pour over couscous with broth. Cover 5 minutes, fluff.</li><li>Break fast with dates. After Maghrib: serve tagine over couscous with toasted almonds and preserved lemon.</li></ol></div>
+
+      <div class="week-header">Week 4 — Iftar Recipes</div>
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Monday</div><h4>Dates → Chicken Jollof Rice</h4><ol class="recipe-steps"><li>Blend tomatoes, red peppers, scotch bonnet (or paprika), onion into smooth tomato base.</li><li>Season and brown chicken pieces. Remove from pot. Fry sliced onion until golden.</li><li>Add tomato base, cook until reduced and very dark (15–20 minutes). This is key to jollof flavor.</li><li>Add washed long-grain rice and chicken broth. Lay chicken on top. Cook covered 25 minutes.</li><li>Break fast with dates. After Maghrib: serve jollof rice with fried plantain and coleslaw.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Tuesday</div><h4>Lentil Soup → Harissa Lamb Meatballs</h4><ol class="recipe-steps"><li>Make lentil soup: standard preparation. Keep warm.</li><li>Mix ground lamb with harissa paste, mint, garlic, Himalayan salt, cumin. Form into golf-ball sized meatballs.</li><li>Bake meatballs at 400°F for 18–20 minutes until cooked through.</li><li>Cook Israeli (pearl) couscous, roast red bell peppers until charred, peel and slice.</li><li>Break fast with soup. After Maghrib: serve meatballs over couscous with peppers, crumbled feta, lemon tahini sauce.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Wednesday</div><h4>Soup → Teriyaki Halal Salmon Bowl</h4><ol class="recipe-steps"><li>Make teriyaki sauce: combine halal soy sauce, ginger, garlic, honey, sesame oil. Simmer 3 minutes.</li><li>Marinate salmon in half the teriyaki sauce for 15 minutes.</li><li>Cook brown rice (45 minutes) or white rice (15 minutes). Prepare miso soup.</li><li>Bake salmon at 400°F for 12–15 minutes, basting once with remaining teriyaki.</li><li>Break fast with soup. After Maghrib: serve salmon over rice with steamed broccoli. Garnish with sesame seeds.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Thursday</div><h4>Dates → Moroccan Chicken Tagine (Celebration)</h4><ol class="recipe-steps"><li>Season whole chicken pieces with ras el hanout, preserved lemon zest, saffron, Himalayan salt.</li><li>Brown chicken in olive oil. Add caramelized onion, green olives, preserved lemon quarters.</li><li>Add ½ cup chicken broth, handful of dried apricots, 1 tsp honey. Cover and braise 45 minutes.</li><li>Prepare saffron couscous with golden raisins mixed in.</li><li>Break fast with dates. After Maghrib: serve tagine over couscous. Garnish with fresh herbs and almonds.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Friday</div><h4>Shorba → Chicken Shawarma Plate (Family)</h4><ol class="recipe-steps"><li>Large batch: marinate 1.5kg chicken in shawarma spices, yogurt, olive oil, lemon (overnight is best).</li><li>Make garlic sauce (toum): blend garlic, lemon, oil until white and creamy.</li><li>Cook rice or make bread. Prepare large salad and pickled vegetables.</li><li>Grill or oven-roast chicken at 425°F for 25–30 minutes until charred. Slice thinly.</li><li>Break fast with shorba. After Maghrib: assemble plates with chicken, rice, garlic sauce, salad, pita, pickles.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Saturday</div><h4>Dates → Lamb Mansaf (Celebration of Ramadan)</h4><ol class="recipe-steps"><li>Simmer lamb pieces in water with onion, cinnamon, Himalayan salt for 1 hour until tender. Reserve broth.</li><li>Reconstitute jameed (dried fermented yogurt) in warm water, stirring until dissolved. Or use plain yogurt.</li><li>Combine yogurt with reserved lamb broth. Heat gently without boiling (it will separate if boiled).</li><li>Cook rice in lamb broth. Spread flatbread on large tray, add rice, place lamb on top.</li><li>Break fast with dates. Pour warm yogurt sauce over lamb and rice at the table. Garnish with pine nuts and parsley.</li></ol></div>
+
+      <div class="recipe-card iftar-recipe"><div class="recipe-day">Sunday</div><h4>Dates → Special Biryani (Khatm ul Ramadan)</h4><ol class="recipe-steps"><li>The last Sunday of Ramadan: prepare the most special biryani. Use best quality saffron and whole spices.</li><li>Marinate chicken or lamb 4+ hours. Layer biryani with extra fried onions, rose water, extra saffron.</li><li>Cook dum biryani sealed with dough around the pot edge for full aromatic steam.</li><li>Prepare raita with mint, cucumber, cumin. Make fresh salad.</li><li>Break fast with dates and warm milk. After Maghrib: serve this blessed final Ramadan biryani with family.</li></ol></div>
+
+    </div><!-- end iftar recipes -->
+  </div><!-- end recipes section -->
+
+</div>
+
+<footer>
+  <p>🌙 Ramadan Mubarak | <strong>The Balanced Middle Path Academy, LLC</strong></p>
+  <p style="margin-top:6px;">Developed by Zaid Adib Ansari · Halal &amp; Wholesome Ramadan Nutrition</p>
+</footer>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.guide-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id + '-section').classList.add('active');
+
+  const targetBtn = id === 'recipes'
+    ? document.getElementById('recipe-nav-btn')
+    : document.querySelector('.nav-btn.' + id);
+  if (targetBtn) targetBtn.classList.add('active');
+}
+
+function showRecipes(type) {
+  document.querySelectorAll('.recipe-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.r-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(type + '-recipes').classList.add('active');
+  document.querySelector('.r-tab.' + type + '-r').classList.add('active');
+}
+</script>
+</body>
+</html>
